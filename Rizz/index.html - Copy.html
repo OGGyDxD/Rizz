@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#FFF1F2">
+  <title>For My Po Po ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./rizz.css">
+</head>
+<body>
+  <!-- Background floating hearts & sparkles -->
+  <div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
+
+  <!-- Full-screen celebration confetti & hearts canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Looping Background Music -->
+  <audio id="bgm" src="./assets/bgm.mp3" loop preload="metadata"></audio>
+
+  <!-- Floating Spinning Vinyl Music Toggle -->
+  <button
+    type="button"
+    id="vinylToggle"
+    class="vinyl-btn"
+    aria-label="Play or pause background music"
+    title="Toggle Music"
+  >
+    <span class="vinyl-disc" aria-hidden="true">
+      <span class="vinyl-grooves"></span>
+      <span class="vinyl-label">
+        <span class="vinyl-hole"></span>
+      </span>
+    </span>
+    <span class="vinyl-status" id="vinylStatus" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main App Shell -->
+  <main class="app">
+
+    <!-- STAGE 1: Identity Check -->
+    <section class="stage is-active" id="stage-1" aria-label="Identity Check">
+      <div class="card hero-card">
+        <div class="badge-pill">🔒 Security Check</div>
+        <h1 class="stage-title">Wait a second! This site is strictly for my future girlfriend.</h1>
+
+        <div class="profile-card">
+          <div class="profile-header">
+            <span class="scan-dot" aria-hidden="true"></span>
+            <h2 class="profile-heading">Verify your identity</h2>
+          </div>
+          <ul class="trait-list">
+            <li><span class="trait-icon" aria-hidden="true">🥰</span><span>Soft, squishy, chubby cheeks that look way too pinchable</span></li>
+            <li><span class="trait-icon" aria-hidden="true">💋</span><span>Tiny, cute mole right next to those soft, rosy lips</span></li>
+            <li><span class="trait-icon" aria-hidden="true">👃</span><span>Adorable little nose that makes me want to playfully squish it when it scrunches</span></li>
+            <li><span class="trait-icon" aria-hidden="true">✨</span><span>Always-smiling eyes that light up the whole room</span></li>
+            <li><span class="trait-icon" aria-hidden="true">🥺</span><span>Sweetest clingy voice that keeps acting all soft and cute</span></li>
+            <li class="trait-highlight"><span class="trait-icon" aria-hidden="true">👑</span><span><strong>Name: Po Po</strong> — a total baby secretly pretending to be a big girl (my Honey / Ma Ma)</span></li>
+          </ul>
+        </div>
+
+        <p class="question-lead">Is that you?</p>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btnYesMe">Yes, that's me 😌</button>
+          <button type="button" class="btn btn-soft" id="btnWrongPerson">Nah, wrong person</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Rizz Intro -->
+    <section class="stage" id="stage-2" aria-label="Rizz Intro">
+      <div class="card intro-card">
+        <div class="stamp-badge">
+          <span class="stamp-check" aria-hidden="true">✓</span>
+          <span>100% VERIFIED</span>
+        </div>
+
+        <div class="intro-mascot" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="cute-svg-bounce">
+            <circle cx="60" cy="64" r="40" fill="#FFE4E6" stroke="#FF4D6D" stroke-width="3"/>
+            <circle cx="30" cy="36" r="14" fill="#FFE4E6" stroke="#FF4D6D" stroke-width="3"/>
+            <circle cx="90" cy="36" r="14" fill="#FFE4E6" stroke="#FF4D6D" stroke-width="3"/>
+            <circle cx="30" cy="36" r="7" fill="#FFB3C1"/>
+            <circle cx="90" cy="36" r="7" fill="#FFB3C1"/>
+            <circle cx="46" cy="58" r="4.5" fill="#701A3C"/>
+            <circle cx="74" cy="58" r="4.5" fill="#701A3C"/>
+            <circle cx="44.5" cy="56.5" r="1.5" fill="#FFFFFF"/>
+            <circle cx="72.5" cy="56.5" r="1.5" fill="#FFFFFF"/>
+            <ellipse cx="34" cy="69" rx="7" ry="4.5" fill="#FF8FA3" opacity="0.7"/>
+            <ellipse cx="86" cy="69" rx="7" ry="4.5" fill="#FF8FA3" opacity="0.7"/>
+            <path d="M54 68 Q60 75 66 68" fill="none" stroke="#9D174D" stroke-width="3" stroke-linecap="round"/>
+            <path d="M60 40 C60 35, 68 35, 68 41 C68 47, 60 52, 60 52 C60 52, 52 47, 52 41 C52 35, 60 35, 60 40 Z" fill="#FF4D6D" transform="translate(30,-20) scale(0.75)"/>
+          </svg>
+        </div>
+
+        <p class="intro-text">
+          Verified! Okay sweetheart, since we've officially confirmed you're the cutest girl alive... I have a very serious lifelong contract for you, Honey.
+        </p>
+
+        <div class="contract-chips">
+          <span>📜 Zero refunds</span>
+          <span>🤗 Unlimited hugs</span>
+          <span>💕 Forever clause</span>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-wide" id="btnShowPlan">Show me the plan →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Agenda Slides -->
+    <section class="stage" id="stage-3" aria-label="Future Agenda Slides">
+      <div class="card agenda-card">
+        <div class="badge-pill">Chapter 01 • Our Future</div>
+        <h2 class="section-heading">The 'I'm Not Letting You Go' Agenda... with you</h2>
+
+        <!-- Progress indicator -->
+        <div class="agenda-progress" aria-label="Slide progress">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="agendaProgressFill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="agendaStepLabel">Slide 1 of 6</span>
+            <div class="progress-dots" id="agendaDots" role="tablist" aria-label="Agenda slides"></div>
+          </div>
+        </div>
+
+        <!-- Slide Viewport -->
+        <div class="agenda-viewport">
+          <!-- Slide 1: Bagan Trip -->
+          <article class="agenda-slide is-active" data-slide="0">
+            <div class="scene scene-bagan" aria-hidden="true">
+              <div class="bagan-sun"></div>
+              <div class="bagan-cloud cloud-a"></div>
+              <div class="bagan-cloud cloud-b"></div>
+              <div class="balloon balloon-1">🎈</div>
+              <div class="balloon balloon-2">🎈</div>
+              <div class="balloon balloon-3">🎈</div>
+              <svg class="pagoda-svg" viewBox="0 0 320 90" preserveAspectRatio="none">
+                <path d="M0 90 L0 68 L28 68 L34 52 L38 40 L42 52 L48 68 L70 68 L76 58 L84 58 L90 42 L94 20 L98 42 L104 58 L112 58 L118 68 L142 68 L148 54 L154 34 L159 12 L164 34 L170 54 L176 68 L200 68 L206 56 L213 38 L217 24 L221 38 L228 56 L234 68 L262 68 L268 50 L273 36 L278 50 L284 68 L320 68 L320 90 Z" fill="#7C2D4F"/>
+                <path d="M0 90 L0 76 L320 76 L320 90 Z" fill="#5A1F39"/>
+              </svg>
+            </div>
+            <h3 class="slide-title">1. Bagan Trip</h3>
+            <p class="slide-text">We'll visit Bagan together and watch the sunrise over the pagodas.</p>
+          </article>
+
+          <!-- Slide 2: Beach Getaways -->
+          <article class="agenda-slide" data-slide="1">
+            <div class="scene scene-beach" aria-hidden="true">
+              <div class="beach-sun">☀️</div>
+              <div class="palm-wrap">
+                <span class="palm-tree">🌴</span>
+                <span class="beach-umbrella">🏖️</span>
+              </div>
+              <div class="ocean-wave wave-back"></div>
+              <div class="ocean-wave wave-front"></div>
+            </div>
+            <h3 class="slide-title">2. Beach Getaways</h3>
+            <p class="slide-text">We'll chase the waves and travel to the ocean side by side, Baby.</p>
+          </article>
+
+          <!-- Slide 3: Snow, Mountains & World -->
+          <article class="agenda-slide" data-slide="2">
+            <div class="scene scene-world" aria-hidden="true">
+              <span class="flake f1">❄️</span>
+              <span class="flake f2">❄️</span>
+              <span class="flake f3">❄️</span>
+              <span class="flake f4">❄️</span>
+              <span class="flake f5">❄️</span>
+              <span class="flake f6">❄️</span>
+              <div class="globe-orbit">
+                <span class="globe-icon">🌍</span>
+                <div class="plane-ring">
+                  <span class="plane-icon">✈️</span>
+                </div>
+              </div>
+              <div class="mountains-row">🏔️ ⛰️ 🏔️</div>
+            </div>
+            <h3 class="slide-title">3. Snow, Mountains &amp; World</h3>
+            <p class="slide-text">Snowy days, mountain peaks, and traveling all around the world with you.</p>
+          </article>
+
+          <!-- Slide 4: Highland Garden House -->
+          <article class="agenda-slide" data-slide="3">
+            <div class="scene scene-garden" aria-hidden="true">
+              <div class="garden-hills"></div>
+              <div class="cottage-wrap">
+                <span class="cottage-icon">🏡</span>
+              </div>
+              <div class="flowers-row">
+                <span class="bloom b1">🌷</span>
+                <span class="bloom b2">🌸</span>
+                <span class="bloom b3">🌻</span>
+                <span class="bloom b4">🌼</span>
+                <span class="bloom b5">🌺</span>
+              </div>
+              <span class="tree-left">🌳</span>
+              <span class="tree-right">🌲</span>
+            </div>
+            <h3 class="slide-title">4. Highland Garden House</h3>
+            <p class="slide-text">We'll buy our own cozy land in the highlands, plant trees, and grow a whole field of your favorite flowers, Ma Ma.</p>
+          </article>
+
+          <!-- Slide 5: Our Little Family -->
+          <article class="agenda-slide" data-slide="4">
+            <div class="scene scene-family" aria-hidden="true">
+              <span class="fam-heart fh1">💖</span>
+              <span class="fam-heart fh2">💕</span>
+              <span class="fam-heart fh3">💗</span>
+              <span class="fam-heart fh4">💓</span>
+              <div class="family-sticker">
+                <span class="bear-big">🧸</span>
+                <span class="fam-center">👨‍👩‍👧‍👦</span>
+                <span class="bear-big bear-alt">🐻</span>
+              </div>
+              <div class="family-sparkles">✨ happy chaos ahead ✨</div>
+            </div>
+            <h3 class="slide-title">5. Our Little Family</h3>
+            <p class="slide-text">We'll raise a whole house full of happy little kids.</p>
+          </article>
+
+          <!-- Slide 6: Happily Ever After -->
+          <article class="agenda-slide" data-slide="5">
+            <div class="scene scene-forever" aria-hidden="true">
+              <div class="forever-glow"></div>
+              <span class="sparkle-heart sh1">💖</span>
+              <span class="sparkle-heart sh2">✨</span>
+              <span class="sparkle-heart sh3">💞</span>
+              <span class="sparkle-heart sh4">✨</span>
+              <div class="forever-ring">💍❤️</div>
+            </div>
+            <h3 class="slide-title">6. Happily Ever After</h3>
+            <p class="slide-text">And build the happiest life together, forever and always, Sweetheart.</p>
+          </article>
+        </div>
+
+        <div class="agenda-actions">
+          <button type="button" class="btn btn-ghost" id="btnPrevSlide" aria-label="Previous slide">←</button>
+          <button type="button" class="btn btn-primary btn-grow" id="btnNextSlide">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Evidence of Cuteness Polaroid Stack (6 Photos) -->
+    <section class="stage" id="stage-4" aria-label="Evidence of Cuteness Photo Stack">
+      <div class="card gallery-card">
+        <div class="badge-pill">📸 Exhibit Log • 6 Photos</div>
+        <h2 class="section-heading">Evidence of Cuteness</h2>
+        <p class="gallery-hint" id="galleryHint">Tap or swipe the top Polaroid to see the next one 💕</p>
+
+        <div class="polaroid-stage">
+          <div class="polaroid-stack" id="polaroidStack" aria-live="polite">
+            <!-- Populated by rizz.js -->
+          </div>
+          <div class="stack-empty" id="stackEmpty" hidden>
+            <span class="empty-emoji" aria-hidden="true">🥰</span>
+            <p class="empty-title">Case closed, Honey!</p>
+            <p class="empty-sub">Every single photo proves you're illegally adorable.</p>
+            <button type="button" class="btn btn-soft btn-sm" id="btnReplayStack">Replay photos ↺</button>
+          </div>
+        </div>
+
+        <div class="stack-counter" id="stackCounter">1 / 6</div>
+
+        <button type="button" class="btn btn-primary btn-wide" id="btnLastQuestion">Okay, one last question →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 5: Final Proposal Question & Runaway No Button -->
+    <section class="stage" id="stage-5" aria-label="Final Proposal Question">
+      <div class="card proposal-card">
+        <div class="badge-pill">💌 Final Question</div>
+        <div class="proposal-heart-wrap" aria-hidden="true">
+          <span class="beating-heart">💗</span>
+        </div>
+
+        <h2 class="proposal-question">
+          Since we're going through all of this together... will you officially be my forever soulmate (and my girlfriend), Po Po?
+        </h2>
+
+        <p class="proposal-note" id="proposalNote">Choose wisely, Baby... there's only one right answer 😌</p>
+
+        <div class="proposal-buttons" id="proposalButtons">
+          <button type="button" class="btn btn-primary btn-yes" id="btnYesForever">YES, forever! ❤️</button>
+          <button type="button" class="btn btn-soft btn-no" id="btnNo">No</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: Romantic Celebration Screen -->
+    <section class="stage" id="stage-6" aria-label="Celebration Screen">
+      <div class="card celebration-card">
+        <div class="celebration-pill">🎉 Officially Taken</div>
+
+        <!-- Cute bouncing SVG mascot sticker -->
+        <div class="celebration-mascot" aria-hidden="true">
+          <svg viewBox="0 0 140 130" class="mascot-svg">
+            <!-- Little floating hearts -->
+            <path d="M22 32 C22 25, 32 25, 32 33 C32 41, 22 47, 22 47 C22 47, 12 41, 12 33 C12 25, 22 25, 22 32 Z" fill="#FF4D6D" class="svg-heart-l"/>
+            <path d="M118 28 C118 22, 127 22, 127 29 C127 36, 118 41, 118 41 C118 41, 109 36, 109 29 C109 22, 118 22, 118 28 Z" fill="#F59E0B" class="svg-heart-r"/>
+            <!-- Ears -->
+            <circle cx="42" cy="40" r="15" fill="#FFF1F2" stroke="#FF4D6D" stroke-width="3.5"/>
+            <circle cx="98" cy="40" r="15" fill="#FFF1F2" stroke="#FF4D6D" stroke-width="3.5"/>
+            <circle cx="42" cy="40" r="8" fill="#FFB3C1"/>
+            <circle cx="98" cy="40" r="8" fill="#FFB3C1"/>
+            <!-- Head -->
+            <circle cx="70" cy="70" r="42" fill="#FFFFFF" stroke="#FF4D6D" stroke-width="3.5"/>
+            <!-- Happy eyes -->
+            <path d="M47 64 Q54 55 61 64" fill="none" stroke="#9D174D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M79 64 Q86 55 93 64" fill="none" stroke="#9D174D" stroke-width="4" stroke-linecap="round"/>
+            <!-- Squishy blush cheeks -->
+            <ellipse cx="42" cy="76" rx="9" ry="5.5" fill="#FF8FA3" opacity="0.8"/>
+            <ellipse cx="98" cy="76" rx="9" ry="5.5" fill="#FF8FA3" opacity="0.8"/>
+            <!-- Tiny cute nose & happy mouth -->
+            <circle cx="70" cy="72" r="3" fill="#9D174D"/>
+            <path d="M62 79 Q70 88 78 79" fill="none" stroke="#9D174D" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Cute little arms holding a heart -->
+            <path d="M70 96 C70 89, 82 89, 82 97 C82 106, 70 113, 70 113 C70 113, 58 106, 58 97 C58 89, 70 89, 70 96 Z" fill="#FF4D6D"/>
+            <ellipse cx="52" cy="100" rx="10" ry="7" fill="#FFFFFF" stroke="#FF4D6D" stroke-width="3"/>
+            <ellipse cx="88" cy="100" rx="10" ry="7" fill="#FFFFFF" stroke="#FF4D6D" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <h1 class="celebration-title">She said YES! ❤️</h1>
+        <p class="celebration-sub">Deal sealed, zero refunds, forever stuck with me, Po&nbsp;Po.</p>
+
+        <div class="typing-box">
+          <p class="typing-text" id="typingText" aria-live="polite"></p>
+          <span class="typing-cursor" id="typingCursor" aria-hidden="true">|</span>
+        </div>
+
+        <!-- Screenshot-friendly Digital Girlfriend Receipt -->
+        <div class="receipt-card" aria-label="Digital Girlfriend Receipt">
+          <div class="receipt-scallop-top" aria-hidden="true"></div>
+          <div class="receipt-header">
+            <span class="receipt-brand">♥ LOVE RECEIPT ♥</span>
+            <span class="receipt-order">ORDER #POPO-FOREVER</span>
+          </div>
+          <div class="receipt-divider"></div>
+          <dl class="receipt-rows">
+            <div class="receipt-row">
+              <dt>Item</dt>
+              <dd>Forever Soulmate</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>Price</dt>
+              <dd>Unlimited Hugs &amp; Trips</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>Status</dt>
+              <dd class="receipt-status">No Refunds</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>Date</dt>
+              <dd id="receiptDate">Today</dd>
+            </div>
+          </dl>
+          <div class="receipt-divider"></div>
+          <div class="receipt-footer">
+            <span class="receipt-barcode" aria-hidden="true">|| ||| | |||| || ||| | ||</span>
+            <span class="receipt-thanks">Thank you for choosing me, Ma Ma 💕</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-soft btn-replay" id="btnReplayAll">Replay our story ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./rizz.js"></script>
+</body>
+</html>
